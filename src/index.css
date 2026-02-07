@@ -9,7 +9,6 @@ body {
   color: #d9d9d9;
   padding: 20px;
   height: 100vh;
-  overflow: hidden;
 }
 
 main {
@@ -89,6 +88,7 @@ span.chip {
   position: relative;
 }
 
+/* Dimmed overlay with skull on "lost" languages */
 span.chip.lost::before {
   content: "\01F480";
   position: absolute;
