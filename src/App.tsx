@@ -1,4 +1,5 @@
 import { useState } from "react"
+import type { JSX } from "react"
 import { languages } from "./languages"
 import { getRandomWord } from "./utils"
 
@@ -11,7 +12,7 @@ import AriaLiveStatus from "./components/AriaLiveStatus"
 import Keyboard from "./components/Keyboard"
 import NewGameButton from "./components/NewGameButton"
 
-export default function AssemblyEndgame() {
+export default function AssemblyEndgame(): JSX.Element {
   // State values
   const [currentWord, setCurrentWord] = useState<string>((): string => getRandomWord())
   const [guessedLetters, setGuessedLetters] = useState<string[]>([])
@@ -26,9 +27,8 @@ export default function AssemblyEndgame() {
     .every((letter: string): boolean => guessedLetters.includes(letter))
   const isGameLost: boolean = wrongGuessCount >= numGuessesLeft
   const isGameOver: boolean = isGameWon || isGameLost
-  const lastGuessedLetter: string = guessedLetters[guessedLetters.length - 1]
-  const isLastGuessIncorrect: boolean =
-    lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
+  const lastGuessedLetter: string | undefined = guessedLetters[guessedLetters.length - 1]
+  const isLastGuessIncorrect: boolean = lastGuessedLetter !== undefined && !currentWord.includes(lastGuessedLetter)
 
   // Static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
